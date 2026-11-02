@@ -102,6 +102,10 @@
       "matchFileNames": [
         "Casks/**"
       ],
+<<<<<<< HEAD
+=======
+      "groupName": "cask updates",
+>>>>>>> 2a7f673 (Finish tag-only container references and Renovate policy)
       "commitMessageTopic": "cask {{depName}}"
     },
     {
@@ -135,6 +139,7 @@
         "pinDigest"
       ],
       "enabled": false
+<<<<<<< HEAD
     },
     {
       "description": "One reviewed weekly dependency refresh, including majors, charts, images and tooling.",
@@ -154,10 +159,13 @@
         "* 0-5 * * 1"
       ],
       "automerge": false
+=======
+>>>>>>> 2a7f673 (Finish tag-only container references and Renovate policy)
     }
   ],
   "ignorePresets": [
     "docker:pinDigests"
+<<<<<<< HEAD
   ],
   "timezone": "Europe/Berlin",
   "schedule": [
@@ -172,4 +180,7 @@
   "lockFileMaintenance": {
     "enabled": false
   }
+=======
+  ]
+>>>>>>> 2a7f673 (Finish tag-only container references and Renovate policy)
 }
