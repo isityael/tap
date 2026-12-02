@@ -7,9 +7,10 @@ cask "yoursecurecloud-drive" do
   desc "Virtual drive client for YourSecureCloud (SeaDrive-based)"
   homepage "https://www.securecloud.de/"
 
-  # No livecheck — download URL is versionless (/latest/), no release feed.
-  # Version discovered from PKG Distribution metadata.
-  # To check for updates: pkgutil --expand the PKG and inspect Distribution XML.
+  livecheck do
+    url "https://www.securecloud.de/download"
+    regex(%r{ysc_drive_client_latest\.pkg"[^>]*>.*?</a>\s*<div[^>]*>\s*Version\s+(\d+(?:\.\d+)+)}im)
+  end
 
   conflicts_with cask: "seadrive"
   depends_on :macos

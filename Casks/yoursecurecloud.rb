@@ -7,9 +7,10 @@ cask "yoursecurecloud" do
   desc "Cloud sync client for YourSecureCloud (Seafile-based)"
   homepage "https://www.securecloud.de/"
 
-  # The official download is versionless and has no release feed.
-  # Version discovered from CFBundleShortVersionString in the DMG.
-  # To check for updates: mount the DMG and inspect Info.plist.
+  livecheck do
+    url "https://www.securecloud.de/download"
+    regex(%r{securecloud-sync-client-macos\.dmg"[^>]*>.*?</a>\s*<div[^>]*>\s*Version\s+(\d+(?:\.\d+)+)}im)
+  end
 
   conflicts_with cask: "seafile-client"
   depends_on macos: :big_sur
