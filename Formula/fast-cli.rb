@@ -7,8 +7,9 @@ class FastCli < Formula
   desc "Test your internet connection speed using Netflix's fast.com"
   homepage "https://github.com/sindresorhus/fast-cli"
   url "https://registry.npmjs.org/fast-cli/-/fast-cli-6.0.0.tgz"
-  sha256 "05e8cd8259e60631c280efb8e0d8c985aef402c76e8953f234bc4c3028b8fed5"
+  sha256 "7b0026d3bfdea5e236abb2ee5bbef8702d1daf02554262cb2fc343e4a6e19e7c"
   license "MIT"
+  revision 1
 
   depends_on "node"
 
@@ -55,11 +56,9 @@ class FastCli < Formula
 
   def caveats
     <<~EOS
-      fast-cli uses Puppeteer to control Chrome.
-      If you see "Could not find Chrome", either:
-        1) Run once:  npx puppeteer browsers install chrome
-        2) Or set:   export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-      This formula also auto-detects Chrome Beta/Dev/Canary under /Applications when available.
+      fast-cli uses Puppeteer to control Chrome. It uses an installed Chrome
+      under /Applications on macOS, or downloads Chrome for Testing on first use.
+      Set PUPPETEER_EXECUTABLE_PATH to use a specific Chrome executable.
     EOS
   end
 

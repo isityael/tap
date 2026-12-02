@@ -1,8 +1,17 @@
 cask "exifcleaner" do
   version "4.8.0"
-  sha256 "459b296b000a7cd614713772e9b4ecf1604d3bb10926ab2346e8ea88e44df323"
 
-  url "https://github.com/szTheory/exifcleaner/releases/download/v#{version}/ExifCleaner-#{version}.dmg"
+  on_arm do
+    sha256 "6a44065d6ce07e24e2d7ed31a8285fcbc6e557a694d054671b9d1839270d5555"
+
+    url "https://github.com/szTheory/exifcleaner/releases/download/v#{version}/ExifCleaner-#{version}-arm64.dmg"
+  end
+  on_intel do
+    sha256 "dd84a7c7b4e21e179b3a7871f586663da3dc9e04a53a4eebd42a2f7c25a6511a"
+
+    url "https://github.com/szTheory/exifcleaner/releases/download/v#{version}/ExifCleaner-#{version}.dmg"
+  end
+
   name "ExifCleaner"
   desc "GUI to remove metadata from images, videos, and PDFs"
   homepage "https://exifcleaner.com/"
@@ -12,35 +21,17 @@ cask "exifcleaner" do
     strategy :github_latest
   end
 
-  conflicts_with cask: "exifcleaner"
-  # Upstream ships Intel-only; Apple Silicon users need Rosetta.
-  depends_on :macos
+  depends_on macos: :ventura
 
   app "ExifCleaner.app"
 
-  postflight_steps do
-    if_path_exists "{{appdir}}/ExifCleaner.app" do
-      run "/usr/bin/xattr",
-          args: ["-dr", "com.apple.quarantine", "{{appdir}}/ExifCleaner.app"],
-          print_stdout: true, print_stderr: true
-    end
-  end
-
-  uninstall quit: "com.exifcleaner.ExifCleaner"
+  uninstall quit: "com.exifcleaner"
 
   zap trash: [
     "~/Library/Application Support/ExifCleaner",
-    "~/Library/Preferences/com.exifcleaner.ExifCleaner.plist",
-    "~/Library/Saved Application State/com.exifcleaner.ExifCleaner.savedState",
+    "~/Library/Preferences/com.exifcleaner.plist",
+    "~/Library/Saved Application State/com.exifcleaner.savedState",
   ]
 
-  caveats do
-    requires_rosetta
-    <<~EOS
-      This app is not notarized upstream. The cask runs
-      `xattr -dr com.apple.quarantine` automatically after install
-      to allow launching. If you prefer Apple’s standard Gatekeeper
-      flow, comment out the `postflight_steps` stanza and right-click → Open.
-    EOS
-  end
+  caveats "The upstream app is ad hoc signed. macOS may ask you to approve it on first launch."
 end

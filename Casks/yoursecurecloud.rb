@@ -1,27 +1,25 @@
 cask "yoursecurecloud" do
-  version "9.0.2"
+  version "9.0.21"
   sha256 :no_check
 
-  url "https://www.yoursecurecloud.de/client/latest/ysc_osx.dmg"
+  url "https://139578804.fs1.hubspotusercontent-eu1.net/hubfs/139578804/securecloud-sync-client-macos.dmg"
   name "YourSecureCloud"
   desc "Cloud sync client for YourSecureCloud (Seafile-based)"
   homepage "https://www.securecloud.de/"
 
-  # No livecheck — download URL is versionless (/latest/), no release feed.
+  # The official download is versionless and has no release feed.
   # Version discovered from CFBundleShortVersionString in the DMG.
   # To check for updates: mount the DMG and inspect Info.plist.
 
   conflicts_with cask: "seafile-client"
-  depends_on :macos
+  depends_on macos: :big_sur
 
-  app "YourSecureCloud.app"
+  app "SecureCloud Client.app"
 
-  uninstall quit: "com.seafile.seafile-client"
+  uninstall quit: "de.securecloud.client"
 
   zap trash: [
-    "~/.ccnet",
-    "~/Library/Application Support/Seafile",
-    "~/Library/Preferences/com.seafile.seafile-client.plist",
-    "~/Library/Saved Application State/com.seafile.seafile-client.savedState",
+    "~/Library/Preferences/de.securecloud.client.plist",
+    "~/Library/Saved Application State/de.securecloud.client.savedState",
   ]
 end

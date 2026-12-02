@@ -1,77 +1,42 @@
 #!/usr/bin/env bash
-# update-checksums.sh — recalculate sha256 for changed Homebrew cask/formula files
-# Called by the renovate-checksums workflow after Renovate bumps a version.
+# Recalculate pinned hashes after Renovate bumps a formula or cask.
 set -euo pipefail
 
-hash_file() {
-  if command -v sha256sum &>/dev/null
-  then
-    sha256sum "$1" | cut -d' ' -f1
-  else
-    shasum -a 256 "$1" | cut -d' ' -f1
-  fi
-}
+ruby - "$@" <<'RUBY'
+require "digest"
+require "tmpdir"
 
-for file in "$@"
-do
-  [[ -f "${file}" ]] || continue
-  name=$(basename "${file}" .rb)
+def refresh_checksum(stanza, version, download)
+  url = stanza[/^\s*url "([^"]+)"$/, 1]
+  checksum = /^([ \t]*sha256 ")[a-f0-9]{64}("$)/
+  abort "Missing literal URL or pinned SHA-256" unless url && stanza.match?(checksum)
 
-  case "${name}" in
-    apple-mail-mcp)
-      version=$(ruby -e "puts File.read('${file}')[%r{/archive/v([\\d.]+)\\.tar\\.gz}, 1]")
-      url="https://git.m0sh1.cc/isityael/apple-mail-mcp/archive/v${version}.tar.gz"
-      ;;
-    betterdiscord)
-      version=$(ruby -e "puts File.read('${file}')[/version\s+\"([^\"]+)\"/, 1]")
-      url="https://github.com/BetterDiscord/Installer/releases/download/v${version}/BetterDiscord-Mac.zip"
-      ;;
-    exifcleaner)
-      version=$(ruby -e "puts File.read('${file}')[/version\s+\"([^\"]+)\"/, 1]")
-      url="https://github.com/szTheory/exifcleaner/releases/download/v${version}/ExifCleaner-${version}.dmg"
-      ;;
-    headlamp)
-      echo "Skipping ${name} (multi-arch sha256, disabled in Renovate)" >&2
-      continue
-      ;;
-    zenmap)
-      version=$(ruby -e "puts File.read('${file}')[/version\s+\"([^\"]+)\"/, 1]")
-      url="https://nmap.org/dist/nmap-${version}.dmg"
-      ;;
-    fast-cli)
-      version=$(ruby -e "puts File.read('${file}')[/fast-cli-([\\d.]+)\\.tgz/, 1]")
-      url="https://registry.npmjs.org/fast-cli/-/fast-cli-${version}.tgz"
-      ;;
-    yoursecurecloud | yoursecurecloud-drive)
-      echo "Skipping ${name} (sha256 :no_check, versionless URL)" >&2
-      continue
-      ;;
-    *)
-      echo "Skipping unknown package: ${name}" >&2
-      continue
-      ;;
-  esac
+  url = url.gsub('#{version}', version.to_s)
+  abort "Unsupported URL interpolation: #{url}" if url.include?('#{')
+  abort "Download failed: #{url}" unless system("curl", "--fail", "--silent", "--show-error",
+                                                "--location", "--retry", "2", "--output", download, url)
 
-  tmp=$(mktemp)
+  sha256 = Digest::SHA256.file(download).hexdigest
+  puts "#{url} -> #{sha256}"
+  stanza.sub(checksum) { "#{$1}#{sha256}#{$2}" }
+end
 
-  echo "Fetching ${name} ${version} ..."
-  if ! curl -fsSL -o "${tmp}" "${url}"
-  then
-    echo "ERROR: download failed for ${name} (${url})" >&2
-    rm -f "${tmp}"
-    continue
-  fi
+Dir.mktmpdir do |directory|
+  download = File.join(directory, "asset")
+  ARGV.each do |file|
+    next unless File.file?(file)
 
-  sha=$(hash_file "${tmp}")
-  rm -f "${tmp}"
+    contents = File.read(file)
+    next if contents.match?(/^\s*sha256 :no_check$/)
 
-  # Replace the first 64-char hex sha256 value in the file
-  if [[ "$(uname)" == "Darwin" ]]
-  then
-    sed -i '' "s/sha256 \"[0-9a-f]\{64\}\"/sha256 \"${sha}\"/" "${file}"
-  else
-    sed -i "s/sha256 \"[0-9a-f]\{64\}\"/sha256 \"${sha}\"/" "${file}"
-  fi
-
-  echo "  Updated ${name} ${version} -> ${sha}"
-done
+    version = contents[/^\s*version "([^"]+)"$/, 1]
+    architecture = /^  on_(arm|intel) do\n.*?^  end$/m
+    if contents.match?(architecture)
+      updated = contents.gsub(architecture) { |block| refresh_checksum(block, version, download) }
+    else
+      updated = refresh_checksum(contents, version, download)
+    end
+    File.write(file, updated) unless updated == contents
+  end
+end
+RUBY

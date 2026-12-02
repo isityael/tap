@@ -2,24 +2,32 @@
 # frozen_string_literal: true
 
 class AppleMailMcp < Formula
-  desc "MCP server for Apple Mail — natural language email management"
+  desc "MCP server for Apple Mail"
   homepage "https://git.m0sh1.cc/isityael/apple-mail-mcp"
   url "https://git.m0sh1.cc/isityael/apple-mail-mcp/archive/v2.7.6.tar.gz"
   sha256 "f561b31018f00537d9b515ad2a04b347d817cf2a4f2c9c4da81cf722917273d7"
-  license "Apache-2.0"
+  license "MIT"
+  revision 1
 
   depends_on :macos
+  depends_on "python@3.14"
   depends_on "uv"
 
   def install
-    # Install all source files into libexec
-    libexec.install Dir["*"]
+    libexec.install "apple_mail_mcp", "apple_mail_mcp.py", "pyproject.toml", "README.md", "uv.lock"
 
     # Create wrapper script in bin
     (bin/"apple-mail-mcp").write <<~EOS
       #!/bin/bash
       set -e
-      exec "#{libexec}/start_mcp.sh" "$@"
+      cache_dir="${XDG_CACHE_HOME:-$HOME/Library/Caches}"
+      export UV_PROJECT_ENVIRONMENT="${UV_PROJECT_ENVIRONMENT:-$cache_dir/apple-mail-mcp/#{version}}"
+      if [ "${APPLE_MAIL_MCP_READ_ONLY:-}" = "true" ]; then
+        set -- --read-only "$@"
+      fi
+      exec "#{Formula["uv"].opt_bin}/uv" run --project "#{libexec}" --locked --no-dev \
+        --python "#{Formula["python@3.14"].opt_bin}/python3.14" \
+        python "#{libexec}/apple_mail_mcp.py" "$@"
     EOS
     (bin/"apple-mail-mcp").chmod 0755
   end
@@ -43,9 +51,8 @@ class AppleMailMcp < Formula
   end
 
   test do
-    # Verify the start script exists and is executable
-    assert_predicate libexec/"start_mcp.sh", :executable?
-    # Verify the Python entry point exists
-    assert_path_exists libexec/"apple_mail_mcp.py"
+    assert_predicate bin/"apple-mail-mcp", :executable?
+    assert_path_exists libexec/"uv.lock"
+    assert_match "--read-only", shell_output("#{bin}/apple-mail-mcp --help")
   end
 end

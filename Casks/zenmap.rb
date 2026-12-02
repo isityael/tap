@@ -1,6 +1,6 @@
 cask "zenmap" do
-  version "7.98"
-  sha256 "461bb256780aa8c5e76f95010b780e5fd58743dd74432b17c97a1ca525722b7b"
+  version "7.993"
+  sha256 "960390c3150a913c78aad84ae2b6b7a796aa2a63e0d25a5b3128b6bf4420c24a"
 
   url "https://nmap.org/dist/nmap-#{version}.dmg"
   name "Zenmap"
@@ -12,7 +12,6 @@ cask "zenmap" do
     regex(/nmap[._-]v?(\d+(?:\.\d+)+)\.dmg/i)
   end
 
-  conflicts_with cask: "zenmap"
   depends_on :macos
 
   pkg "nmap-#{version}.mpkg"
@@ -34,10 +33,5 @@ cask "zenmap" do
 
   caveats do
     requires_rosetta
-    <<~EOS
-      Zenmap is bundled inside the Nmap #{version} installer but currently
-      reports its own version as 7.97 in the About dialog. This is expected
-      and due to upstream not updating Zenmap’s internal version string.
-    EOS
   end
 end

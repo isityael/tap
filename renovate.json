@@ -35,7 +35,8 @@
         "version \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
       ],
       "depNameTemplate": "BetterDiscord/Installer",
-      "datasourceTemplate": "github-releases"
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
     },
     {
       "customType": "regex",
@@ -65,7 +66,7 @@
     },
     {
       "customType": "regex",
-      "description": "Zenmap cask \u2014 nmap.org releases",
+      "description": "Zenmap cask \u2014 Nmap GitHub tags",
       "managerFilePatterns": [
         "/^Casks/zenmap\\.rb$/"
       ],
@@ -74,7 +75,7 @@
       ],
       "depNameTemplate": "nmap/nmap",
       "datasourceTemplate": "github-tags",
-      "extractVersionTemplate": "^nmap-(?<version>.+)$"
+      "extractVersionTemplate": "^v(?<version>.+)$"
     },
     {
       "customType": "regex",

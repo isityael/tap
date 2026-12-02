@@ -1,5 +1,5 @@
 cask "yoursecurecloud-drive" do
-  version "3.0.18"
+  version "3.0.24"
   sha256 :no_check
 
   url "https://www.yoursecurecloud.de/client/latest/ysc_drive_client_latest.pkg"

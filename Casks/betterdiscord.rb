@@ -1,8 +1,8 @@
 cask "betterdiscord" do
   version "2.0.0"
-  sha256 "85bdd7b44f9624f7740af4d26682f21730c47a643fde009f2ad766afa19356b8"
+  sha256 "7acd4d8d1408ec2100de7de2a2c19103874e127f9e995bcb46fa06dc809fc5fd"
 
-  url "https://github.com/BetterDiscord/Installer/releases/download/v#{version}/BetterDiscord-Mac.zip"
+  url "https://github.com/BetterDiscord/Installer/releases/download/v#{version}/BetterDiscord-Installer-Mac.zip"
   name "BetterDiscord"
   desc "Installer for BetterDiscord"
   homepage "https://betterdiscord.app/"
@@ -14,9 +14,9 @@ cask "betterdiscord" do
   end
 
   conflicts_with cask: "betterdiscord-installer"
-  depends_on :macos
+  depends_on macos: :monterey
 
-  app "BetterDiscord.app"
+  app "BetterDiscord Installer.app"
 
   preflight_steps do
     run "/bin/sh", args: ["-c", <<~SH]
@@ -45,7 +45,6 @@ cask "betterdiscord" do
   ]
 
   caveats do
-    requires_rosetta
     <<~EOS
       Supports Discord Stable, PTB and Canary. Ensure at least one of these is installed; the installer will detect installed editions.
       This app may fail Gatekeeper checks (unsigned/not notarized).
