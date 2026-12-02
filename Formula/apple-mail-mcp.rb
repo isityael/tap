@@ -25,8 +25,8 @@ class AppleMailMcp < Formula
       if [ "${APPLE_MAIL_MCP_READ_ONLY:-}" = "true" ]; then
         set -- --read-only "$@"
       fi
-      exec "#{Formula["uv"].opt_bin}/uv" run --project "#{libexec}" --locked --no-dev \
-        --python "#{Formula["python@3.14"].opt_bin}/python3.14" \
+      exec "#{formula_opt_bin("uv")}/uv" run --project "#{libexec}" --locked --no-dev \
+        --python "#{formula_opt_bin("python@3.14")}/python3.14" \
         python "#{libexec}/apple_mail_mcp.py" "$@"
     EOS
     (bin/"apple-mail-mcp").chmod 0755

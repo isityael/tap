@@ -13,7 +13,7 @@ cask "yoursecurecloud" do
   end
 
   conflicts_with cask: "seafile-client"
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "SecureCloud Client.app"
 
