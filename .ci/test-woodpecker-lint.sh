@@ -4,7 +4,7 @@ set -eu
 repo_root="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 pipeline="${repo_root}/.woodpecker/lint.yaml"
 
-if grep -Fq 'brew style yaelmoshi/tap' "${pipeline}"; then
+if grep -Fq 'brew style isityael/tap' "${pipeline}"; then
   echo "tap lint must not style the entire tap, which makes Homebrew install incompatible workflow tooling" >&2
   exit 1
 fi

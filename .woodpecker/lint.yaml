@@ -20,8 +20,8 @@ steps:
       HOMEBREW_NO_COLOR: "1"
       HOMEBREW_DEVELOPER: "1"
     commands:
-      - brew tap-new --no-git yaelmoshi/tap
-      - TAP_PATH="$(brew --repository)/Library/Taps/yaelmoshi/homebrew-tap"
+      - brew tap-new --no-git isityael/tap
+      - TAP_PATH="$(brew --repository isityael/tap)"
       - mkdir -p "$TAP_PATH/Formula" "$TAP_PATH/Casks"
       - cp -r Formula/* "$TAP_PATH/Formula/" 2>/dev/null || true
       - cp -r Casks/* "$TAP_PATH/Casks/" 2>/dev/null || true

@@ -2,8 +2,7 @@ cask "yoursecurecloud" do
   version "9.0.2"
   sha256 :no_check
 
-  url "https://www.yoursecurecloud.de/client/latest/ysc_osx.dmg",
-      verified: "yoursecurecloud.de/client/"
+  url "https://www.yoursecurecloud.de/client/latest/ysc_osx.dmg"
   name "YourSecureCloud"
   desc "Cloud sync client for YourSecureCloud (Seafile-based)"
   homepage "https://www.securecloud.de/"

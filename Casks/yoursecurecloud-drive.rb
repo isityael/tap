@@ -2,8 +2,7 @@ cask "yoursecurecloud-drive" do
   version "3.0.18"
   sha256 :no_check
 
-  url "https://www.yoursecurecloud.de/client/latest/ysc_drive_client_latest.pkg",
-      verified: "yoursecurecloud.de/client/"
+  url "https://www.yoursecurecloud.de/client/latest/ysc_drive_client_latest.pkg"
   name "YourSecureCloud Drive"
   desc "Virtual drive client for YourSecureCloud (SeaDrive-based)"
   homepage "https://www.securecloud.de/"
