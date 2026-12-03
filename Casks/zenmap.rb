@@ -8,8 +8,8 @@ cask "zenmap" do
   homepage "https://nmap.org/zenmap/"
 
   livecheck do
-    url "https://nmap.org/dist/"
-    regex(/nmap[._-]v?(\d+(?:\.\d+)+)\.dmg/i)
+    url "https://nmap.org/download.html#macosx"
+    regex(/href=["']?[^"'\s>]*?nmap[._-]v?(\d+(?:\.\d+)+)\.dmg\b/i)
   end
 
   depends_on :macos

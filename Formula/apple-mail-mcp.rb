@@ -9,6 +9,11 @@ class AppleMailMcp < Formula
   license "MIT"
   revision 1
 
+  livecheck do
+    url "https://git.m0sh1.cc/isityael/apple-mail-mcp.git"
+    regex(/^v(2(?:\.\d+){2})$/i)
+  end
+
   depends_on :macos
   depends_on "python@3.14"
   depends_on "uv"

@@ -5,7 +5,7 @@ The canonical source, issues, pull requests, and releases are hosted on
 [GitHub repository](https://github.com/isityael/tap) is a public Git mirror and
 Homebrew release-asset endpoint.
 
-## How do I install these formulae?
+## Install formulae and casks
 
 Add the tap with its explicit GitHub mirror URL:
 
@@ -13,10 +13,11 @@ Add the tap with its explicit GitHub mirror URL:
 brew tap isityael/tap https://github.com/isityael/tap.git
 ```
 
-Then install a formula:
+Install a formula or a macOS app with its full tap name:
 
 ```sh
-brew install isityael/tap/<formula>
+brew install isityael/tap/apple-mail-mcp
+brew install --cask isityael/tap/headlamp
 ```
 
 Existing `yaelmoshi/tap` installations remain supported and continue to update
@@ -26,8 +27,21 @@ In a `brew bundle` `Brewfile`:
 
 ```ruby
 tap "isityael/tap", "https://github.com/isityael/tap.git"
-brew "<formula>"
+brew "isityael/tap/apple-mail-mcp"
+cask "isityael/tap/headlamp"
 ```
+
+## Check for updates
+
+Run `brew livecheck --tap isityael/tap` to compare the tap against upstream.
+The Apple Mail MCP formula follows the fork's v2 releases. The SecureCloud
+casks use the vendor's rolling macOS downloads and read versions from its
+download page.
+
+From a checkout, run `brew style Formula Casks` to check package style.
+Use `bash Scripts/update-checksums.sh --check <package-file.rb>` to verify
+pinned checksums without rewriting the definition. Omit `--check` when
+refreshing checksums after a version bump.
 
 ## Documentation
 

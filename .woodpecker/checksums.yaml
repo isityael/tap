@@ -13,7 +13,8 @@ steps:
       FORGEJO_TOKEN:
         from_secret: forgejo_token
     commands:
-      - CHANGED=$(git diff --name-only origin/main -- 'Casks/*.rb' 'Formula/*.rb' | tr '\n' ' ')
+      - git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+      - CHANGED=$(git diff --name-only --diff-filter=AMR origin/main HEAD -- 'Casks/*.rb' 'Formula/*.rb' | tr '\n' ' ')
       - |
         if [ -z "$CHANGED" ]; then
           echo "No changed formula/cask files"
@@ -31,6 +32,6 @@ steps:
           echo "No checksum changes needed"
           exit 0
         fi
-      - 'git commit -m "fix: update sha256 checksums [CI SKIP]"'
-      - 'git -c http.extraHeader="Authorization: Basic $FORGEJO_AUTH" push origin HEAD'
+      - 'git commit -m "fix: update sha256 checksums"'
+      - 'git -c http.extraHeader="Authorization: Basic $FORGEJO_AUTH" push origin "HEAD:refs/heads/$CI_COMMIT_BRANCH"'
       - unset FORGEJO_AUTH

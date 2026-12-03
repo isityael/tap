@@ -7,7 +7,6 @@ cask "betterdiscord" do
   desc "Installer for BetterDiscord"
   homepage "https://betterdiscord.app/"
 
-  # Keep tracking upstream releases
   livecheck do
     url :url
     strategy :github_latest
