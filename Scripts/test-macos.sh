@@ -19,7 +19,7 @@ fi
 ln -sfn "${REPO_DIR}" "${TAP_DIR}"
 
 cleanup() {
-  # Keep Zig available for Zigmod, then remove dependents before dependencies.
+  # Keep Zig available for both consumers, then remove dependents first.
   for ((i=${#installed[@]}-1; i>=0; i--))
   do
     brew uninstall "${installed[i]}" || echo "Failed to uninstall ${installed[i]}" >&2
@@ -40,7 +40,13 @@ brew audit --tap isityael/tap || true
 
 echo "==> Installing and testing formulae"
 FAILED=0
+# Install Zig explicitly before cargo-zigbuild can pull it in as a dependency.
+formulae=(Formula/zig.rb)
 for formula in Formula/*.rb
+do
+  [[ "${formula}" == Formula/zig.rb ]] || formulae+=("${formula}")
+done
+for formula in "${formulae[@]}"
 do
   [[ -f "${formula}" ]] || continue
   name=$(basename "${formula}" .rb)

@@ -22,19 +22,21 @@ brew install --cask isityael/tap/headlamp
 
 ### Zig with LLVM 23
 
-Use the qualified names for Zig 0.17.1 and Zigmod r108. Installing the tap's
-Zigmod also installs the tap's Zig.
+Use the qualified names for Zig 0.17.1, Zigmod r108 and cargo-zigbuild 0.25.0.
+Both Zigmod and cargo-zigbuild depend on the tap's Zig.
 
 ```sh
-brew install isityael/tap/zig isityael/tap/zigmod
+brew install isityael/tap/zig isityael/tap/zigmod isityael/tap/cargo-zigbuild
 brew test isityael/tap/zig
 brew test isityael/tap/zigmod
+brew test isityael/tap/cargo-zigbuild
 ```
 
 These formulae build from source. Zig uses upstream LLVM 23 backports and
 links against Homebrew's `llvm@23` and `lld@23`. Homebrew reuses the installed
-`llvm` and `lld` when those names resolve to version 23. The unqualified
-`brew install zig` and `brew install zigmod` commands select Homebrew Core.
+`llvm` and `lld` when those names resolve to version 23. Unqualified installs
+select Homebrew Core. Run `zig cc --version` to check which compiler your
+shell selects before running `cargo zigbuild`.
 
 ## Compatibility
 
