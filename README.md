@@ -20,6 +20,24 @@ brew install isityael/tap/apple-mail-mcp
 brew install --cask isityael/tap/headlamp
 ```
 
+### Zig with LLVM 23
+
+Use the qualified names for Zig 0.17.1 and Zigmod r108. Installing the tap's
+Zigmod also installs the tap's Zig.
+
+```sh
+brew install isityael/tap/zig isityael/tap/zigmod
+brew test isityael/tap/zig
+brew test isityael/tap/zigmod
+```
+
+These formulae build from source. Zig uses upstream LLVM 23 backports and
+links against Homebrew's `llvm@23` and `lld@23`. Homebrew reuses the installed
+`llvm` and `lld` when those names resolve to version 23. The unqualified
+`brew install zig` and `brew install zigmod` commands select Homebrew Core.
+
+## Compatibility
+
 Existing `yaelmoshi/tap` installations remain supported and continue to update
 from the same GitHub mirror.
 

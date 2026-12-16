@@ -9,6 +9,8 @@ cd "${REPO_DIR}"
 
 # Point Homebrew tap at our checkout (backup existing)
 TAP_DIR="$(brew --repository isityael/tap)"
+CELLAR="$(brew --cellar)"
+installed=()
 mkdir -p "$(dirname "${TAP_DIR}")"
 if [[ -e "${TAP_DIR}" ]] || [[ -L "${TAP_DIR}" ]]
 then
@@ -17,6 +19,11 @@ fi
 ln -sfn "${REPO_DIR}" "${TAP_DIR}"
 
 cleanup() {
+  # Keep Zig available for Zigmod, then remove dependents before dependencies.
+  for ((i=${#installed[@]}-1; i>=0; i--))
+  do
+    brew uninstall "${installed[i]}" || echo "Failed to uninstall ${installed[i]}" >&2
+  done
   rm -f "${TAP_DIR}"
   if [[ -e "${TAP_DIR}.ci-backup" ]]
   then
@@ -37,19 +44,25 @@ for formula in Formula/*.rb
 do
   [[ -f "${formula}" ]] || continue
   name=$(basename "${formula}" .rb)
+  package="isityael/tap/${name}"
   echo "--- ${name} ---"
-  if ! brew install "isityael/tap/${name}"
+  existing=false
+  [[ ! -d "${CELLAR}/${name}" ]] || existing=true
+  if ! brew install "${package}"
   then
     echo "FAIL: install ${name}"
     FAILED=1
     continue
   fi
-  if ! brew test "isityael/tap/${name}"
+  if [[ "${existing}" == false ]]
+  then
+    installed+=("${package}")
+  fi
+  if ! brew test "${package}"
   then
     echo "FAIL: test ${name}"
     FAILED=1
   fi
-  brew uninstall "${name}" 2>/dev/null || true
 done
 
 if [[ "${FAILED}" -ne 0 ]]
