@@ -29,7 +29,7 @@ steps:
 
   - name: shellcheck
     depends_on: []
-    image: dhi.io/alpine-base:3.24-dev
+    image: koalaman/shellcheck-alpine:stable
     commands:
       - apk add --no-cache --repository https://dl-cdn.alpinelinux.org/alpine/v3.24/community shellcheck grep
       - find Scripts -type f -name "*.sh" -print0 | xargs -0 shellcheck -S error
