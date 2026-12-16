@@ -13,8 +13,10 @@ class Zig < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "lld@23"
-  depends_on "llvm@23"
+  # Homebrew checks linkage against keg names. Resolve the 23 aliases while
+  # they point at unversioned kegs and keep selecting 23 after Core moves on.
+  depends_on Formulary.canonical_name("lld@23")
+  depends_on Formulary.canonical_name("llvm@23")
 
   on_macos do
     depends_on "z3"
