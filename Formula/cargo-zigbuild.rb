@@ -28,6 +28,11 @@ class CargoZigbuild < Formula
     ENV.delete "CPATH"
     ENV.delete "RUSTFLAGS"
 
+    # cargo-zigbuild otherwise probes Python's ziglang package before PATH.
+    zig = formula_opt_bin("zig")/"zig"
+    ENV["CARGO_ZIGBUILD_ZIG_COMMAND"] = zig
+    assert_match(/clang version 23\./, shell_output("#{zig} cc --version"))
+
     ENV["RUSTUP_HOME"] = testpath/".rustup"
     ENV["CARGO_HOME"] = testpath/".cargo"
     ENV.prepend_path "PATH", formula_opt_bin("rustup")
