@@ -18,6 +18,7 @@ Install a formula or a macOS app with its full tap name:
 ```sh
 brew install isityael/tap/apple-mail-mcp
 brew install --cask isityael/tap/headlamp
+brew install --cask isityael/tap/nicegram
 ```
 
 ### Zig with LLVM 23
