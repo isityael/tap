@@ -21,6 +21,16 @@ brew install --cask isityael/tap/headlamp
 brew install --cask isityael/tap/nicegram
 ```
 
+### Ghostgram Desktop (Apple silicon)
+
+**Warning** — macOS reports a revoked signing certificate for version 6.8.2.
+Homebrew can download the app, but Gatekeeper blocks launch. Leave macOS
+protections enabled and wait for a trusted build before using it.
+
+```sh
+brew install --cask isityael/tap/ghostgram
+```
+
 ### Zig with LLVM 23
 
 Use the qualified names for Zig 0.17.1, Zigmod r108 and cargo-zigbuild 0.25.0.
