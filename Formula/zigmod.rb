@@ -17,6 +17,13 @@ class Zigmod < Formula
   depends_on "git" => :build # `zig build fetch` runs `git clone --revision` (git 2.49+)
   depends_on "isityael/tap/zig"
 
+  # translate-c 2.0.2 pins Aro before its LLVM 23 x86 feature update.
+  # Aro is only available after Zig fetches the dependency tree.
+  resource "aro-llvm23" do
+    url "https://codeberg.org/api/v1/repos/ziglang/arocc/git/commits/42019add19d94acc0238c12b28fdb7426aedbc4d.diff"
+    sha256 "17a223f643676ca9749ee1883900d153f7522a833db43360f55ef196878ec86d"
+  end
+
   deny_network_access!
 
   def fetch
@@ -24,6 +31,9 @@ class Zigmod < Formula
   end
 
   def install
+    aro = buildpath.glob("zig-pkg/aro-*").fetch(0)
+    system "patch", "-d", aro, "-p1", "-i", resource("aro-llvm23").cached_download
+
     args = %W[
       -Dtag=#{version}
       -Dstrip=true
