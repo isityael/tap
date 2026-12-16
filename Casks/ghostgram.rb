@@ -13,6 +13,8 @@ cask "ghostgram" do
     strategy :github_latest
   end
 
+  disable! date: "2026-12-16", because: "is blocked by macOS as malware"
+
   depends_on arch: :arm64
   depends_on :macos
 
@@ -25,9 +27,4 @@ cask "ghostgram" do
     "~/Library/Preferences/com.ghostgram.desktop.plist",
     "~/Library/Saved Application State/com.ghostgram.desktop.savedState",
   ]
-
-  caveats <<~EOS
-    macOS reports a revoked signing certificate for Ghostgram Desktop 6.8.2.
-    Gatekeeper blocks launch. Leave macOS protections enabled and wait for a trusted build.
-  EOS
 end

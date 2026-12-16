@@ -23,13 +23,10 @@ brew install --cask isityael/tap/nicegram
 
 ### Ghostgram Desktop (Apple silicon)
 
-**Warning** — macOS reports a revoked signing certificate for version 6.8.2.
-Homebrew can download the app, but Gatekeeper blocks launch. Leave macOS
-protections enabled and wait for a trusted build before using it.
-
-```sh
-brew install --cask isityael/tap/ghostgram
-```
+Installation of `isityael/tap/ghostgram` is disabled. macOS blocked the
+upstream 6.8.2 app as malware and its signing certificate is revoked.
+Keep Gatekeeper enabled. A replacement requires reviewed source, a new
+Developer ID signature, notarization and a successful Gatekeeper check.
 
 ### Zig with LLVM 23
 
