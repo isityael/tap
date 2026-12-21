@@ -16,7 +16,6 @@ brew tap isityael/tap https://github.com/isityael/tap.git
 Install a formula or a macOS app with its full tap name:
 
 ```sh
-brew install isityael/tap/apple-mail-mcp
 brew install --cask isityael/tap/headlamp
 brew install --cask isityael/tap/nicegram
 ```
@@ -55,14 +54,13 @@ In a `brew bundle` `Brewfile`:
 
 ```ruby
 tap "isityael/tap", "https://github.com/isityael/tap.git"
-brew "isityael/tap/apple-mail-mcp"
 cask "isityael/tap/headlamp"
 ```
 
 ## Check for updates
 
 Run `brew livecheck --tap isityael/tap` to compare the tap against upstream.
-The Apple Mail MCP formula follows the fork's v2 releases. The SecureCloud
+The SecureCloud
 casks use the vendor's rolling macOS downloads and read versions from its
 download page.
 

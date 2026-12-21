@@ -1,11 +1,29 @@
 #!/usr/bin/env bash
 # test-macos.sh — audit and test formulae on macOS
 # Called by Woodpecker CI via SSH on the Mac builder.
-# Usage: test-macos.sh <repo-dir>
+# Usage: test-macos.sh <repo-dir> [all | Formula/name.rb ...]
 set -euo pipefail
 
 REPO_DIR="${1:?Usage: test-macos.sh <repo-dir>}"
 cd "${REPO_DIR}"
+
+shift
+formulae=()
+if [[ ${1:-all} == all ]]; then
+  # Zig is shared by cargo-zigbuild and zigmod.
+  formulae=(Formula/zig.rb)
+  for formula in Formula/*.rb; do
+    [[ $formula == Formula/zig.rb ]] || formulae+=("$formula")
+  done
+else
+  for formula in "$@"; do
+    if [[ -f $formula ]]; then formulae+=("$formula"); fi
+  done
+  if (( ${#formulae[@]} == 0 )); then
+    echo "Only deleted formulae changed. No Mac installation needed."
+    exit 0
+  fi
+fi
 
 # Point Homebrew tap at our checkout (backup existing)
 TAP_DIR="$(brew --repository isityael/tap)"
@@ -35,34 +53,26 @@ trap cleanup EXIT
 export HOMEBREW_NO_AUTO_UPDATE=1
 export HOMEBREW_NO_ANALYTICS=1
 
-echo "==> Auditing tap"
-brew audit --tap isityael/tap || true
-
 echo "==> Installing and testing formulae"
 FAILED=0
-# Install Zig explicitly before cargo-zigbuild can pull it in as a dependency.
-formulae=(Formula/zig.rb)
-for formula in Formula/*.rb
-do
-  [[ "${formula}" == Formula/zig.rb ]] || formulae+=("${formula}")
-done
 for formula in "${formulae[@]}"
 do
   [[ -f "${formula}" ]] || continue
   name=$(basename "${formula}" .rb)
   package="isityael/tap/${name}"
   echo "--- ${name} ---"
-  existing=false
-  [[ ! -d "${CELLAR}/${name}" ]] || existing=true
-  if ! brew install "${package}"
+  brew audit "$package" || echo "Advisory audit failed for $package" >&2
+  # Leave existing kegs linked as found. brew test enforces the tap version.
+  if [[ -d "${CELLAR}/${name}" ]]
   then
+    echo "Testing existing installation of ${name}"
+  elif brew install "${package}"
+  then
+    installed+=("${package}")
+  else
     echo "FAIL: install ${name}"
     FAILED=1
     continue
-  fi
-  if [[ "${existing}" == false ]]
-  then
-    installed+=("${package}")
   fi
   if ! brew test "${package}"
   then
