@@ -52,19 +52,19 @@ assert_contains .woodpecker/lint.yaml \
 assert_contains .woodpecker/checksums.yaml \
   'https://git.m0sh1.cc/isityael/tap.git' \
   'Checksum updates push to Forgejo'
-assert_contains .woodpecker/test.yaml \
+assert_contains .ci/run-mac.sh \
   'https://git.m0sh1.cc/isityael/tap.git' \
   'macOS tests clone Forgejo'
 assert_not_contains .woodpecker/checksums.yaml \
   'github.com/yaelmoshi/tap' \
   'Checksum updates avoid the legacy GitHub URL'
-assert_not_contains .woodpecker/test.yaml \
+assert_not_contains .ci/run-mac.sh \
   'github.com/yaelmoshi/tap' \
   'macOS tests avoid the legacy GitHub URL'
 assert_not_contains .woodpecker/checksums.yaml \
   'FORGEJO_TOKEN@' \
   'Checksum pushes do not persist credentials in the remote URL'
-assert_not_contains .woodpecker/test.yaml \
+assert_not_contains .ci/run-mac.sh \
   'FORGEJO_TOKEN}@' \
   'macOS clones do not embed credentials in the clone URL'
 assert_not_contains README.md \
