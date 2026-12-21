@@ -62,17 +62,17 @@ do
   package="isityael/tap/${name}"
   echo "--- ${name} ---"
   brew audit "$package" || echo "Advisory audit failed for $package" >&2
-  existing=false
-  [[ ! -d "${CELLAR}/${name}" ]] || existing=true
-  if ! brew install "${package}"
+  # Leave existing kegs linked as found. brew test enforces the tap version.
+  if [[ -d "${CELLAR}/${name}" ]]
   then
+    echo "Testing existing installation of ${name}"
+  elif brew install "${package}"
+  then
+    installed+=("${package}")
+  else
     echo "FAIL: install ${name}"
     FAILED=1
     continue
-  fi
-  if [[ "${existing}" == false ]]
-  then
-    installed+=("${package}")
   fi
   if ! brew test "${package}"
   then
