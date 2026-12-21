@@ -24,6 +24,15 @@ validate() {
 }
 validate
 source .ci/mac-ssh.sh
+if [[ -z ${TAP_PARENT:-} && ${TAP_CHECK_ROUTES:-} == yes ]]; then
+  failed=0
+  for host in "${routes[@]}"; do
+    echo "Checking $host"
+    ssh "${ssh_opts[@]}" "yaelmeya@$host" 'hostname; command -v brew' || failed=1
+  done
+  exit "$failed"
+fi
+select_builder
 validate
 # Reserve exit 75 for preflight only.
 ssh "${ssh_opts[@]}" "$builder" "bash -s -- $sha $ref" <<'REMOTE' || exit 1
